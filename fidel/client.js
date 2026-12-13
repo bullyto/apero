@@ -1629,9 +1629,13 @@ function renderWheelClaimBanner(claim, ctx = {}){
   if(!cardBlock) return;
   let banner = document.getElementById("adn66WheelClaimBanner");
   if(!shouldShowWheelClaimBanner(claim, ctx)){
+    clearTimeout(window.__adn66WheelClaimBannerTimer);
     if(banner) banner.remove();
     return;
   }
+  const claimKey = getWheelClaimBannerKey(ctx.clientId, claim);
+  // Ne pas prolonger les 45 secondes à chaque rafraîchissement automatique.
+  if(banner && banner.dataset.claimKey === claimKey) return;
   if(!banner){
     banner = document.createElement("div");
     banner.id = "adn66WheelClaimBanner";
@@ -1640,6 +1644,7 @@ function renderWheelClaimBanner(claim, ctx = {}){
     if(extra) extra.prepend(banner);
     else cardBlock.insertBefore(banner, cardBlock.firstChild);
   }
+  banner.dataset.claimKey = claimKey;
   const label = claim.reward_label || claim.reward_id || "Récompense roue";
   const msg = claim.reward_id === "WHEEL_STAMP"
     ? "Un tampon fidélité a été ajouté à votre carte."
@@ -1860,16 +1865,26 @@ async function createCard(){
   }
 }
 
-/* ---------- Copy link (QR payload) ---------- */
-async function copyLink(){
-  const cid = localStorage.getItem(LS_KEY);
-  if(!cid) return;
-  const link = getRestoreUrl(cid);
-  try{
-    await navigator.clipboard.writeText(link);
-  }catch(_){}
+/* ---------- Actualisation automatique (sans bouton manuel) ---------- */
+let autoRefreshBound = false;
+let autoRefreshBusy = false;
+let autoRefreshLast = 0;
+async function refreshVisibleCard(){
+  if(document.visibilityState === "hidden" || !localStorage.getItem(LS_KEY) || autoRefreshBusy) return;
+  if(Date.now() - autoRefreshLast < 2000) return;
+  autoRefreshBusy = true;
+  autoRefreshLast = Date.now();
+  try { await loadCard(); } finally { autoRefreshBusy = false; }
 }
-
+function bindAutomaticCardRefresh(){
+  if(autoRefreshBound) return;
+  autoRefreshBound = true;
+  autoRefreshLast = Date.now();
+  window.addEventListener("focus", refreshVisibleCard);
+  window.addEventListener("pageshow", refreshVisibleCard);
+  document.addEventListener("visibilitychange", refreshVisibleCard);
+  setInterval(refreshVisibleCard, 30000);
+}
 
 /* ---------- Pré-permission Caméra (UX) ---------- */
 function openCamPermModal(){
@@ -2058,9 +2073,6 @@ function bind(){
   const btnUseManual = $("btnUseManual");
   const manual = $("manualCid");
 
-  const btnRefresh = $("btnRefresh");
-
-  const btnCopyLink = $("btnCopyLink");
 
   if(btnOpenCreate) btnOpenCreate.onclick = ()=>{ hidePendingWheelHomeBanner(); showModal("create"); };
   if(btnOpenRestore) btnOpenRestore.onclick = ()=>showModal("restore");
@@ -2108,9 +2120,7 @@ function bind(){
     await restoreFromAny(input ? input.value : "");
   };
 
-  if(btnRefresh) btnRefresh.onclick = loadCard;
-
-  if(btnCopyLink) btnCopyLink.onclick = copyLink;
+  bindAutomaticCardRefresh();
 
   // close modals on backdrop click
   const actionModal = $("actionModal");

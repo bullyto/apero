@@ -845,13 +845,16 @@ body.adn66-card-visible{padding-bottom:calc(24px + env(safe-area-inset-bottom));
 .loyaltyQr #qrSvg{width:100%;min-height:0;aspect-ratio:1;}
 .loyaltyQr #qrSvg canvas,.loyaltyQr #qrSvg img{max-width:100%;height:auto;object-fit:contain;}
 .loyaltyQr .qr-instruction{margin:0;color:var(--text);}
-#cardBlock #walletPanel{padding:0 10px;}
+#cardBlock #walletPanel{width:100%;text-align:center;padding:0 10px;}
+#cardBlock #walletPanel[hidden]{display:none!important;}
+#cardBlock #btnWalletAdd{display:block;background:transparent;box-shadow:none;padding:0!important;margin:0 auto;min-width:0!important;width:min(100%,210px);}
+#cardBlock #btnWalletAdd img{display:block;width:100%;height:auto;min-height:48px;object-fit:contain;}
+#cardBlock #btnWalletAdd:disabled{opacity:.6;cursor:wait;}
+#cardBlock #walletStatus{font-size:13px;color:var(--text);margin:5px 0 0;}
 #cardBlock #walletStatus:empty{display:none;}
-.loyaltyActions{width:100%;padding:0 10px;margin-top:0 !important;}
-#cardBlock .loyaltyActions button{min-width:0 !important;}
 .loyaltyShareHint{width:100%;margin:0;padding:0 12px;text-align:center;}
-.loyaltyExtra{width:100%;padding:0 10px 10px;}
-.loyaltyExtra:empty{display:none;}
+.loyaltyExtra{width:100%;padding:10px 10px 0;}
+.loyaltyExtra:not(:has(.ctaTop.show,#adn66FreeDeliveryBanner,#adn66WheelClaimBanner)){display:none;}
 .loyaltyExtra .ctaTop{margin:0;}
 @media(prefers-reduced-motion:reduce){.loyaltyQr .qr{animation:none;}}
 
@@ -920,6 +923,13 @@ body.adn66-card-visible{padding-bottom:calc(24px + env(safe-area-inset-bottom));
             <div class="syncWrap"><div class="sub" id="syncText">Synchronisé</div><div class="liveBar" aria-hidden="true"><i></i></div></div>
           </div>
 
+          <div id="loyaltyExtra" class="loyaltyExtra">
+          <!-- CTA Social (Facebook / Avis Google) -->
+          <div class="ctaTop" id="ctaTop" aria-live="polite">
+            <div class="ctaCard" id="ctaCard"></div>
+          </div>
+          </div>
+
           <div class="visual" id="visual">
             <div class="visualInner">
             <img id="cardImg" src="img/carte.png" alt="Carte fidélité" />
@@ -945,26 +955,14 @@ body.adn66-card-visible{padding-bottom:calc(24px + env(safe-area-inset-bottom));
             <p class="qr-instruction">À présenter au livreur</p>
           </section>
 
-          <div id="walletPanel" hidden style="width:100%;text-align:center">
-            <button type="button" id="btnWalletAdd" aria-label="Ajouter à Google Wallet" style="display:block;background:transparent;box-shadow:none;padding:8px;margin:auto;min-width:0;width:min(100%,290px)">
-              <img src="wallet/add-to-google-wallet-fr.svg" alt="Ajouter à Google Wallet" style="display:block;width:100%;height:auto;min-height:48px">
+          <div id="walletPanel" hidden>
+            <button type="button" id="btnWalletAdd" aria-label="Ajouter à Google Wallet">
+              <img src="wallet/add-to-google-wallet-fr.svg" alt="Ajouter à Google Wallet">
             </button>
-            <p id="walletStatus" role="status" style="font-size:13px;color:#0b1c2d"></p>
-            <button type="button" class="secondary" id="btnWalletConfirm" hidden>J’ai ajouté ma carte</button>
-            <button type="button" class="secondary" id="btnWalletAnother" hidden>Ajouter sur un autre téléphone</button>
+            <p id="walletStatus" role="status" aria-live="polite"></p>
           </div>
 
-          <div class="row loyaltyActions">
-            <button type="button" class="secondary" id="btnCopyLink">Copier le lien</button>
-            <button type="button" class="secondary" id="btnRefresh">Rafraîchir</button>
-          </div>
           <div class="hint loyaltyShareHint">Vous pouvez ajouter cette carte en scannant le QR code depuis un autre téléphone via l’application.</div>
-          <div id="loyaltyExtra" class="loyaltyExtra">
-          <!-- CTA Social (Facebook / Avis Google) -->
-          <div class="ctaTop" id="ctaTop" aria-live="polite">
-            <div class="ctaCard" id="ctaCard"></div>
-          </div>
-          </div>
         </div>
       </div>
     </div>
@@ -1011,8 +1009,8 @@ body.adn66-card-visible{padding-bottom:calc(24px + env(safe-area-inset-bottom));
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="/fidel/wallet.js?v=20261213-v1" defer></script>
-  <script src="/fidel/client.js?v=20261213-inline-qr-v2" defer></script>
+  <script src="/fidel/wallet.js?v=20261213-v3" defer></script>
+  <script src="/fidel/client.js?v=20261213-v3" defer></script>
 
 
 
