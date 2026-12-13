@@ -355,6 +355,7 @@ function setScreen(hasCard){
   const cardBlock = $("cardBlock");
   if(startBlock) startBlock.style.display = hasCard ? "none" : "block";
   if(cardBlock) cardBlock.style.display = hasCard ? "block" : "none";
+  document.body.classList.toggle("adn66-card-visible", !!hasCard);
   if(hasCard) hidePendingWheelHomeBanner();
   if(window.adn66Wallet) window.adn66Wallet.refresh();
 }
@@ -775,25 +776,21 @@ function setModalMode(mode){
   renderPendingWheelCreateBanner();
 }
 
-/* ---------- Modal QR ---------- */
-function openQrModal(){
-  const cid = localStorage.getItem(LS_KEY);
-  if(!cid) return;
-  const modal = $("qrModal");
-  if(!modal) return;
-  modal.classList.add("open");
-  modal.setAttribute("aria-hidden","false");
-  qrRender(getRestoreUrl(cid));
+/* ---------- QR directement dans la carte ---------- */
+let inlineCardId = "";
+function syncInlineCardIdentity(cid){
+  const id = String(cid || "");
+  const box = $("qrSvg");
+  const name = $("cardFirstName");
+  if(id !== inlineCardId || !id){
+    if(name) name.textContent = "—";
+    if(box) box.replaceChildren();
+    inlineCardId = id;
+  }
+  if(id && box && !box.querySelector("canvas, img, table, svg")){
+    qrRender(getRestoreUrl(id));
+  }
 }
-function closeQrModal(){
-  const modal = $("qrModal");
-  if(!modal) return;
-  modal.classList.remove("open");
-  modal.setAttribute("aria-hidden","true");
-}
-
-
-
 
 /* ---------- Rappel installation application après création / affichage carte ---------- */
 function isRunningAsInstalledPwa(){
@@ -959,7 +956,9 @@ function renderFreeDeliveryBenefit(freeDelivery){
     banner = document.createElement("div");
     banner.id = "adn66FreeDeliveryBanner";
     banner.className = "adn66-free-delivery-banner";
-    cardBlock.insertBefore(banner, cardBlock.firstChild);
+    const extra = $("loyaltyExtra");
+    if(extra) extra.prepend(banner);
+    else cardBlock.insertBefore(banner, cardBlock.firstChild);
   }
 
   const expiresAt = String(freeDelivery.expires_at || "");
@@ -1171,6 +1170,7 @@ async function loadRewardChoiceFallback(clientId){
 /* ---------- Load card ---------- */
 async function loadCard(){
   const cid = localStorage.getItem(LS_KEY);
+  syncInlineCardIdentity(cid);
 
   if(!cid){
     setScreen(false);
@@ -1191,7 +1191,10 @@ async function loadCard(){
 
   try{
     const res = await api("/loyalty/me?client_id=" + encodeURIComponent(cid) + "&t=" + Date.now(), {method:"GET"});
+    if(localStorage.getItem(LS_KEY) !== cid) return;
     const card = res.card || res;
+    const firstName = $("cardFirstName");
+    if(firstName) firstName.textContent = String(card.name || "").trim() || "—";
 
     const points = Number(card.points || 0);
     const freeDelivery = card.free_delivery || res.free_delivery || await loadFreeDeliveryFallback(cid);
@@ -1633,7 +1636,9 @@ function renderWheelClaimBanner(claim, ctx = {}){
     banner = document.createElement("div");
     banner.id = "adn66WheelClaimBanner";
     banner.className = "adn66-wheel-claim-banner";
-    cardBlock.insertBefore(banner, cardBlock.firstChild);
+    const extra = $("loyaltyExtra");
+    if(extra) extra.prepend(banner);
+    else cardBlock.insertBefore(banner, cardBlock.firstChild);
   }
   const label = claim.reward_label || claim.reward_id || "Récompense roue";
   const msg = claim.reward_id === "WHEEL_STAMP"
@@ -2054,9 +2059,7 @@ function bind(){
   const manual = $("manualCid");
 
   const btnRefresh = $("btnRefresh");
-  const btnShowQr = $("btnShowQr");
 
-  const qrClose = $("qrClose");
   const btnCopyLink = $("btnCopyLink");
 
   if(btnOpenCreate) btnOpenCreate.onclick = ()=>{ hidePendingWheelHomeBanner(); showModal("create"); };
@@ -2106,22 +2109,14 @@ function bind(){
   };
 
   if(btnRefresh) btnRefresh.onclick = loadCard;
-  if(btnShowQr) btnShowQr.onclick = openQrModal;
 
   if(btnCopyLink) btnCopyLink.onclick = copyLink;
-  if(qrClose) qrClose.onclick = closeQrModal;
 
   // close modals on backdrop click
   const actionModal = $("actionModal");
   if(actionModal){
     actionModal.addEventListener("click", (e)=>{
       if(e.target === actionModal) closeModal();
-    });
-  }
-  const qrModal = $("qrModal");
-  if(qrModal){
-    qrModal.addEventListener("click", (e)=>{
-      if(e.target === qrModal) closeQrModal();
     });
   }
 

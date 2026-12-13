@@ -831,6 +831,30 @@ body{
   body{ padding-top:calc(92px + env(safe-area-inset-top)) !important; }
 }
 
+
+/* ===== ADN66 — Carte, informations, QR puis Wallet (palette existante) ===== */
+body.adn66-card-visible .adn-legal-footer{display:none;}
+body.adn66-card-visible{padding-bottom:calc(24px + env(safe-area-inset-bottom));}
+#cardBlock .cardVisualWrap{gap:12px !important;}
+.loyaltyDetails{width:100%;display:grid;gap:4px;padding:0 10px;}
+.loyaltyDetail{padding:14px 15px;background:var(--bg);border:1px solid var(--line);border-radius:14px;color:var(--text);overflow-wrap:anywhere;}
+.loyaltyDetail h2{margin:0 0 4px;font-size:15px;font-weight:900;line-height:1.35;}
+.loyaltyDetail p{margin:0;font-size:14px;line-height:1.4;}
+.loyaltyQr{display:flex;flex-direction:column;align-items:center;width:100%;padding:5px 10px 0;gap:9px;}
+.loyaltyQr .qr{width:246px;max-width:100%;padding:12px;}
+.loyaltyQr #qrSvg{width:100%;min-height:0;aspect-ratio:1;}
+.loyaltyQr #qrSvg canvas,.loyaltyQr #qrSvg img{max-width:100%;height:auto;object-fit:contain;}
+.loyaltyQr .qr-instruction{margin:0;color:var(--text);}
+#cardBlock #walletPanel{padding:0 10px;}
+#cardBlock #walletStatus:empty{display:none;}
+.loyaltyActions{width:100%;padding:0 10px;margin-top:0 !important;}
+#cardBlock .loyaltyActions button{min-width:0 !important;}
+.loyaltyShareHint{width:100%;margin:0;padding:0 12px;text-align:center;}
+.loyaltyExtra{width:100%;padding:0 10px 10px;}
+.loyaltyExtra:empty{display:none;}
+.loyaltyExtra .ctaTop{margin:0;}
+@media(prefers-reduced-motion:reduce){.loyaltyQr .qr{animation:none;}}
+
 </style>
 
 </head>
@@ -886,14 +910,11 @@ body{
 
       </div>
 
-      <!-- Écran carte : carte + bouton QR (pas d’ID visible) -->
+      <!-- Écran carte : visuel, informations, QR direct, Wallet -->
       <div class="panel" id="cardBlock" style="display:none">
         <div class="cardVisualWrap">
           
-          <!-- CTA Social (Facebook / Avis Google) -->
-          <div class="ctaTop" id="ctaTop" aria-live="polite">
-            <div class="ctaCard" id="ctaCard"></div>
-          </div>
+
 <div class="loyTop">
             <div class="big"><span id="points">0</span> / <span id="goal">8</span></div>
             <div class="syncWrap"><div class="sub" id="syncText">Synchronisé</div><div class="liveBar" aria-hidden="true"><i></i></div></div>
@@ -914,6 +935,16 @@ body{
             </div>
           </div>
 
+          <section class="loyaltyDetails" aria-label="Informations de fidélité">
+            <div class="loyaltyDetail"><h2>Prénom</h2><p id="cardFirstName">—</p></div>
+            <div class="loyaltyDetail"><h2>Réservé aux personnes majeures</h2><p>L’abus d’alcool est dangereux pour la santé. À consommer avec modération.</p></div>
+          </section>
+
+          <section class="loyaltyQr" aria-label="QR code de fidélité">
+            <div class="qr"><div id="qrSvg" aria-label="QR code">Chargement…</div></div>
+            <p class="qr-instruction">À présenter au livreur</p>
+          </section>
+
           <div id="walletPanel" hidden style="width:100%;text-align:center">
             <button type="button" id="btnWalletAdd" aria-label="Ajouter à Google Wallet" style="display:block;background:transparent;box-shadow:none;padding:8px;margin:auto;min-width:0;width:min(100%,290px)">
               <img src="wallet/add-to-google-wallet-fr.svg" alt="Ajouter à Google Wallet" style="display:block;width:100%;height:auto;min-height:48px">
@@ -923,13 +954,17 @@ body{
             <button type="button" class="secondary" id="btnWalletAnother" hidden>Ajouter sur un autre téléphone</button>
           </div>
 
-          <div class="row" style="width:100%">
-            <button id="btnShowQr">Afficher mon QR</button>
-            <button class="secondary" id="btnRefresh">Rafraîchir</button>
-          
-        
-
-</div>
+          <div class="row loyaltyActions">
+            <button type="button" class="secondary" id="btnCopyLink">Copier le lien</button>
+            <button type="button" class="secondary" id="btnRefresh">Rafraîchir</button>
+          </div>
+          <div class="hint loyaltyShareHint">Vous pouvez ajouter cette carte en scannant le QR code depuis un autre téléphone via l’application.</div>
+          <div id="loyaltyExtra" class="loyaltyExtra">
+          <!-- CTA Social (Facebook / Avis Google) -->
+          <div class="ctaTop" id="ctaTop" aria-live="polite">
+            <div class="ctaCard" id="ctaCard"></div>
+          </div>
+          </div>
         </div>
       </div>
     </div>
@@ -975,53 +1010,11 @@ body{
     </div>
   </div>
 
-  <!-- Modal QR -->
-  <div class="modal" id="qrModal" aria-hidden="true">
-    <div class="box">
-      <div class="head">
-        <b>Mon QR</b>
-        
-      
-        <button class="iconBtn" id="btnCloseQr" aria-label="Fermer"><span>✕</span></button>
-        </div>
-      <div class="content" style="display:flex;flex-direction:column;align-items:center;gap:12px">
-        <div class="qr-instruction"><strong>Présentez ce QR au livreur pour tamponner la carte.</strong></div>
-<div class="qr"><div id="qrSvg" aria-label="QR code"></div></div>
-        <div class="row" style="width:100%">
-          
-          <button class="secondary" id="btnCopyLink">Copier le lien</button>
-        </div>
-        <div class="hint" style="text-align:center">Vous pouvez ajouter cette carte en scannant le QR code depuis un autre téléphone via l'application.</div>
-      </div>
-    </div>
-  </div>
-
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="/fidel/wallet.js?v=20261213-v1" defer></script>
-  <script src="/fidel/client.js?v=20261213-manual-wallet-v1" defer></script>
+  <script src="/fidel/client.js?v=20261213-inline-qr-v2" defer></script>
 
-  <script>
-    (function(){
-      function closeQrModal(){
-        var m = document.getElementById('qrModal');
-        if(!m) return;
-        m.classList.remove('open');
-        m.setAttribute('aria-hidden','true');
-      }
-      var btnX = document.getElementById('btnCloseQr');
-      var btnBack = document.getElementById('btnBackQr');
-      if(btnX) btnX.addEventListener('click', closeQrModal);
-      if(btnBack) btnBack.addEventListener('click', closeQrModal);
 
-      // Option bonus: tap sur l'overlay pour fermer (sans casser l'existant)
-      var overlay = document.getElementById('qrModal');
-      if(overlay){
-        overlay.addEventListener('click', function(e){
-          if(e.target === overlay) closeQrModal();
-        });
-      }
-    })();
-  </script>
 
 
 
