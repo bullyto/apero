@@ -1,6 +1,6 @@
 /*
   Apéro de Nuit 66 - service-worker.js
-  Version : aperodenuit-v4.3-push-adn66
+  Version : aperodenuit-v4.4-manual-wallet
 
   Fonctions conservées :
   - cache PWA tolérant
@@ -15,7 +15,7 @@
   - clic notification/boutons => ouverture du site Apéro de Nuit 66
 */
 
-const CACHE_NAME = "aperodenuit-v4.3-push-adn66";
+const CACHE_NAME = "aperodenuit-v4.4-manual-wallet";
 
 const ADN_PUSH_WORKER_URL = "https://adn66-push.apero-nuit-du-66.workers.dev";
 const ADN_PUSH_LATEST_URL = `${ADN_PUSH_WORKER_URL}/push/latest?target=apero`;
