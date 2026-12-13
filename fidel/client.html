@@ -914,6 +914,15 @@ body{
             </div>
           </div>
 
+          <div id="walletPanel" hidden style="width:100%;text-align:center">
+            <button type="button" id="btnWalletAdd" aria-label="Ajouter à Google Wallet" style="display:block;background:transparent;box-shadow:none;padding:8px;margin:auto;min-width:0;width:min(100%,290px)">
+              <img src="wallet/add-to-google-wallet-fr.svg" alt="Ajouter à Google Wallet" style="display:block;width:100%;height:auto;min-height:48px">
+            </button>
+            <p id="walletStatus" role="status" style="font-size:13px;color:#0b1c2d"></p>
+            <button type="button" class="secondary" id="btnWalletConfirm" hidden>J’ai ajouté ma carte</button>
+            <button type="button" class="secondary" id="btnWalletAnother" hidden>Ajouter sur un autre téléphone</button>
+          </div>
+
           <div class="row" style="width:100%">
             <button id="btnShowQr">Afficher mon QR</button>
             <button class="secondary" id="btnRefresh">Rafraîchir</button>
@@ -988,7 +997,8 @@ body{
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="/fidel/client.js?v=20260619-fidelite-rewards-v2" defer></script>
+  <script src="/fidel/wallet.js?v=20261213-v1" defer></script>
+  <script src="/fidel/client.js?v=20261213-manual-wallet-v1" defer></script>
 
   <script>
     (function(){
@@ -1028,32 +1038,7 @@ body{
   </script>
 
 
-  <script>
-    // ✅ Override wording for "Carte complétée (reset dans ...)" without touching client.js
-    (function(){
-      function formatNewCardCountdown(t){
-        // t is the captured "22h 24min" or similar
-        return "Une nouvelle carte sera générée dans " + t + ".";
-      }
-      function tick(){
-        var el = document.getElementById('stateText');
-        if(!el) return;
-        var s = (el.textContent || "").trim();
-        // Matches: "🎉 Carte complétée (reset dans 22h 24min)" or variants without emoji
-        var m = s.match(/(?:Carte\s+compl[ée]t[ée]e?)\s*\(\s*reset\s+dans\s*([^\)]+)\)/i);
-        if(m && m[1]){
-          el.textContent = formatNewCardCountdown(m[1].trim());
-        }
-      }
-      // Run a few times to catch async updates from client.js
-      tick();
-      var n=0;
-      var iv = setInterval(function(){
-        tick();
-        if(++n>40) clearInterval(iv);
-      }, 250);
-    })();
-  </script>
+
 
 
   <footer class="adn-legal-footer" role="contentinfo">L’abus d’alcool est dangereux pour la santé. À consommer avec modération.</footer>

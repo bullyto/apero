@@ -4,7 +4,6 @@
 
 const API_BASE = "https://carte-de-fideliter.apero-nuit-du-66.workers.dev";
 const GOAL = 8;
-const RESET_HOURS = 24;
 const LS_KEY = "adn66_loyalty_client_id";
 const LS_APP_INSTALL_NUDGE_SESSION = "adn66_install_app_nudge_seen_session_v1";
 let adn66DeferredInstallPrompt = null;
@@ -47,7 +46,7 @@ const PHONE_WARN_DELAY_SEC = 15;
 
 // IMPORTANT: le QR + copie = URL (pas d'ID affiché)
 const PUBLIC_RESTORE_URL_BASE = "https://www.aperos.net/fidel/client.html?restore=1&id=";
-const OFFICIAL_APP_PLAY_STORE_URL = "https://play.google.com/store/search?q=ap%C3%A9ro%20de%20nuit%2066&c=apps";
+const OFFICIAL_APP_PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=fr.aperos.nuit66";
 const OFFICIAL_APP_SEARCH_TEXT = "Apéro de Nuit 66";
 
 /* ---------- Restore: extraction (même logique que Admin) ---------- */
@@ -357,6 +356,7 @@ function setScreen(hasCard){
   if(startBlock) startBlock.style.display = hasCard ? "none" : "block";
   if(cardBlock) cardBlock.style.display = hasCard ? "block" : "none";
   if(hasCard) hidePendingWheelHomeBanner();
+  if(window.adn66Wallet) window.adn66Wallet.refresh();
 }
 
 
@@ -365,27 +365,11 @@ function setSyncText(ok){
   if(t) t.textContent = ok ? "Synchronisé" : "Hors ligne";
 }
 
-function setStateText(points, completedAt){
+function setStateText(points){
   const st = $("stateText");
-  if(!st) return;
-
-  if(points >= GOAL){
-    if(completedAt){
-      const end = new Date(new Date(completedAt).getTime() + RESET_HOURS*3600*1000);
-      const ms = end.getTime() - Date.now();
-      if(ms > 0){
-        const h = Math.floor(ms/3600000);
-        const m = Math.floor((ms%3600000)/60000);
-        st.textContent = `🎉 Carte complétée (reset dans ${h}h ${m}min)`;
-      }else{
-        st.textContent = "Reset imminent…";
-      }
-    }else{
-      st.textContent = "🎉 Carte complétée";
-    }
-  }else{
-    st.textContent = "En cours";
-  }
+  if(st) st.textContent = points >= GOAL
+    ? "🎉 Carte complétée — présentez votre QR au livreur pour recevoir votre récompense."
+    : "En cours";
 }
 
 function renderCardVisual(points){
