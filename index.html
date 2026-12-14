@@ -11,8 +11,8 @@
 <title>Apéro de Nuit 66 — Livraison d’alcool de nuit à Perpignan (66)</title>
   <!-- ✅ SEO / Référencement (sans impact visuel) -->
   <link rel="canonical" href="https://www.aperos.net/">
-  <meta name="description" content="Livraison d’alcool de nuit à Perpignan et dans les Pyrénées-Orientales (66). Commande rapide, service nocturne. Réservé aux majeurs.">
-  <meta name="keywords" content="apero de nuit, livraison alcool de nuit, apero catalan, apero after night, livraison alcool perpignan, livraison apéro 66, pyrénées-orientales, 66000, livraison boissons de nuit">
+  <meta name="description" content="Livraison d’alcool de nuit à Perpignan et alentours, de 19 h à 6 h, 7j/7. Consultez les communes desservies, les tarifs et les délais. Réservé aux majeurs.">
+
 
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -22,7 +22,7 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Apéro de Nuit 66">
   <meta property="og:title" content="Apéro de Nuit 66 — Livraison d’alcool de nuit à Perpignan (66)">
-  <meta property="og:description" content="Livraison d’alcool de nuit à Perpignan et dans les Pyrénées-Orientales (66). Commande rapide, service nocturne. Réservé aux majeurs.">
+  <meta property="og:description" content="Livraison d’alcool de nuit à Perpignan et alentours, de 19 h à 6 h, 7j/7. Consultez les communes desservies, les tarifs et les délais. Réservé aux majeurs.">
   <meta property="og:url" content="https://www.aperos.net/">
   <meta property="og:image" content="https://www.aperos.net/assets/og-image-1200x630.jpg">
   <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Apéro de Nuit 66 — Livraison d’alcool de nuit à Perpignan (66)">
-  <meta name="twitter:description" content="Livraison d’alcool de nuit à Perpignan et dans les Pyrénées-Orientales (66). Commande rapide, service nocturne. Réservé aux majeurs.">
+  <meta name="twitter:description" content="Livraison d’alcool de nuit à Perpignan et alentours, de 19 h à 6 h, 7j/7. Consultez les communes desservies, les tarifs et les délais. Réservé aux majeurs.">
   <meta name="twitter:image" content="https://www.aperos.net/assets/og-image-1200x630.jpg">
 
   <!-- SEO Local -->
@@ -43,42 +43,48 @@
   <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
   <link rel="dns-prefetch" href="//raw.githubusercontent.com">
 
-  <script type="lication/ld+json">
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Apéro de Nuit 66",
-  "url": "https://www.aperos.net/",
-  "image": "https://www.aperos.net/assets/og-image-1200x630.jpg",
-  "telephone": "+33 6 52 33 64 61",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Perpignan",
-    "addressRegion": "Occitanie",
-    "postalCode": "66000",
-    "addressCountry": "FR"
-  },
-  "areaServed": [
-    "Perpignan",
-    "Pyrénées-Orientales",
-    "66"
-  ],
-  "serviceType": "Livraison de boissons",
-  "description": "Livraison d’alcool de nuit de 19h à 6h à Perpignan et dans les Pyrénées-Orientales (66). Commande rapide, service nocturne. Réservé aux majeurs.",
-  "openingHoursSpecification": [
+  "@graph": [
     {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday"
+      "@type": "Organization",
+      "@id": "https://www.aperos.net/#organisation",
+      "name": "Apéro de Nuit 66",
+      "url": "https://www.aperos.net/",
+      "logo": "https://www.aperos.net/icons/icon-512.png",
+      "telephone": "+33 6 52 33 64 61"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.aperos.net/#livraison",
+      "name": "Livraison d’alcool de nuit à Perpignan et alentours",
+      "serviceType": "Livraison de boissons à domicile",
+      "provider": {
+        "@id": "https://www.aperos.net/#organisation"
+      },
+      "url": "https://www.aperos.net/zone_livraison.html",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Perpignan"
+        }
       ],
-      "opens": "19:00",
-      "closes": "06:00"
+      "hoursAvailable": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "https://schema.org/Monday",
+          "https://schema.org/Tuesday",
+          "https://schema.org/Wednesday",
+          "https://schema.org/Thursday",
+          "https://schema.org/Friday",
+          "https://schema.org/Saturday",
+          "https://schema.org/Sunday"
+        ],
+        "opens": "19:00",
+        "closes": "06:00"
+      },
+      "description": "Service de livraison de nuit à Perpignan et dans les localités indiquées sur la page des zones de livraison. Horaires habituels de 19 h à 6 h ; réservé aux majeurs. Certaines localités ne sont desservies que d’octobre à avril."
     }
   ]
 }
@@ -87,9 +93,9 @@
   <!-- ✅ PWA -->
   <link rel="manifest" href="./manifest.webmanifest?v=20260101">
   <meta name="theme-color" content="#0b1c2d">
-  <link rel="le-touch-icon" href="assets/le-touch-icon.png?v=20260101">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=20260101">
-  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=20260101">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png?v=20260101">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20260101">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=20260101">
 
   <!-- Préchargement -->
   <link rel="preload" as="image" href="assets/logo-header.png">
@@ -592,6 +598,7 @@
       margin-top:1px;
       padding-top:11px;
     }
+    a.adn-menu-item{text-decoration:none;}
     .adn-menu-item:hover{background:rgba(93,183,238,.10)}
     .adn-menu-item:active{background:rgba(93,183,238,.16)}
 
@@ -943,7 +950,7 @@
 
   <section class="mid">
     <h1>APÉRO DE NUIT <span class="brand66">66<span class="reg">®</span></span></h1>
-    <div class="hours">Livraison de 19h à 6h • 7j/7</div>
+    <div class="hours">Livraison à Perpignan • 19h–6h • 7j/7</div>
   </section>
 
   <main class="stage">
@@ -1727,12 +1734,12 @@
       </div>
     </div>
 
-    <div class="adn-menu-item" id="adnMenuZone" style="--adn-icon:54px">
+    <a class="adn-menu-item" id="adnMenuZone" href="./zone_livraison.html" style="--adn-icon:54px">
       <div class="adn-menu-left">
         <div class="adn-menu-title"><img src="assets/zone.png" class="adn-menu-icon" alt=""><span>Zones desservies</span></div>
         <div class="adn-menu-sub">Zones, tarifs &amp; délais</div>
       </div>
-    </div>
+    </a>
 
     <div class="adn-menu-item" id="adnMenuLoyalty" style="--adn-icon:58px">
       <div class="adn-menu-left">
@@ -1915,7 +1922,8 @@
 
       const zoneEl = document.getElementById("adnMenuZone");
       if(zoneEl){
-        zoneEl.addEventListener("click", () => {
+        zoneEl.addEventListener("click", (event) => {
+          event.preventDefault();
           closeMenu();
           if(typeof requireMajorThen === "function"){
             requireMajorThen(()=>{ window.location.href = "./zone_livraison.html"; });
@@ -2326,7 +2334,7 @@
     <img id="globalStatusImg" alt="" loading="eager">
 
     <div class="globalStatusBody">
-      <h2 id="globalStatusTitle">Service temporairement suspendu</h2>
+      <h2 id="globalStatusTitle">Information service</h2>
       <p id="globalStatusMsg">Une information importante est en cours.</p>
 
       <div class="globalStatusActions">

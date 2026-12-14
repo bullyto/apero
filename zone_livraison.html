@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <title>Zone de livraison — Apéro de Nuit 66 (Perpignan • 66)</title>
+  <title>Zones de livraison d’alcool de nuit, tarifs et délais | Apéro de Nuit 66</title>
   <!-- ✅ SEO / Référencement (sans impact visuel) -->
   <link rel="canonical" href="https://www.aperos.net/zone_livraison.html">
   <meta name="description" content="Zones et tarifs de livraison d’alcool de nuit autour de Perpignan (66) : communes desservies, délais estimés, conditions. Réservé aux majeurs.">
-  <meta name="keywords" content="apero de nuit, livraison alcool de nuit, apero catalan, apero after night, livraison alcool perpignan, livraison apéro 66, pyrénées-orientales, 66000, livraison boissons de nuit">
+
 
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Apéro de Nuit 66">
-  <meta property="og:title" content="Zone de livraison — Apéro de Nuit 66 (Perpignan • 66)">
+  <meta property="og:title" content="Zones de livraison d’alcool de nuit, tarifs et délais | Apéro de Nuit 66">
   <meta property="og:description" content="Zones et tarifs de livraison d’alcool de nuit autour de Perpignan (66) : communes desservies, délais estimés, conditions. Réservé aux majeurs.">
   <meta property="og:url" content="https://www.aperos.net/zone_livraison.html">
   <meta property="og:image" content="https://www.aperos.net/assets/og-image-1200x630.jpg">
@@ -25,7 +25,7 @@
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Zone de livraison — Apéro de Nuit 66 (Perpignan • 66)">
+  <meta name="twitter:title" content="Zones de livraison d’alcool de nuit, tarifs et délais | Apéro de Nuit 66">
   <meta name="twitter:description" content="Zones et tarifs de livraison d’alcool de nuit autour de Perpignan (66) : communes desservies, délais estimés, conditions. Réservé aux majeurs.">
   <meta name="twitter:image" content="https://www.aperos.net/assets/og-image-1200x630.jpg">
 
@@ -39,24 +39,59 @@
   <link rel="dns-prefetch" href="//raw.githubusercontent.com">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Apéro de Nuit 66",
-    "url": "https://www.aperos.net/",
-    "image": "https://www.aperos.net/assets/og-image-1200x630.jpg",
-    "telephone": "+33 6 52 33 64 61",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Perpignan",
-      "addressRegion": "Occitanie",
-      "postalCode": "66000",
-      "addressCountry": "FR"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.aperos.net/#organisation",
+      "name": "Apéro de Nuit 66",
+      "url": "https://www.aperos.net/",
+      "logo": "https://www.aperos.net/icons/icon-512.png",
+      "telephone": "+33 6 52 33 64 61"
     },
-    "areaServed": ["Perpignan", "Pyrénées-Orientales", "66"],
-    "serviceType": "Livraison de boissons",
-    "description": "Zones et tarifs de livraison d’alcool de nuit autour de Perpignan (66) : communes desservies, délais estimés, conditions. Réservé aux majeurs."
-  }
+    {
+      "@type": "Service",
+      "@id": "https://www.aperos.net/#livraison",
+      "name": "Livraison d’alcool de nuit à Perpignan et alentours",
+      "serviceType": "Livraison de boissons à domicile",
+      "provider": {
+        "@id": "https://www.aperos.net/#organisation"
+      },
+      "url": "https://www.aperos.net/zone_livraison.html",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Perpignan"
+        }
+      ],
+      "hoursAvailable": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "https://schema.org/Monday",
+          "https://schema.org/Tuesday",
+          "https://schema.org/Wednesday",
+          "https://schema.org/Thursday",
+          "https://schema.org/Friday",
+          "https://schema.org/Saturday",
+          "https://schema.org/Sunday"
+        ],
+        "opens": "19:00",
+        "closes": "06:00"
+      },
+      "description": "Service de livraison de nuit à Perpignan et dans les localités indiquées sur la page des zones de livraison. Horaires habituels de 19 h à 6 h ; réservé aux majeurs. Certaines localités ne sont desservies que d’octobre à avril."
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.aperos.net/zone_livraison.html#page",
+      "url": "https://www.aperos.net/zone_livraison.html",
+      "name": "Zones de livraison d’alcool de nuit : communes et tarifs",
+      "about": {
+        "@id": "https://www.aperos.net/#livraison"
+      }
+    }
+  ]
+}
   </script>
 
   <meta name="theme-color" content="#0b1c2d"/>
@@ -145,9 +180,23 @@
     .intro{
       font-size:14px;
       font-weight:800;
-      margin-bottom:6px;
+      margin:0 0 6px;
     }
     .muted{color:var(--muted); font-size:13px; margin-bottom:10px}
+
+    /* Liste lisible et accessible, sous la carte existante. */
+    .delivery-info{margin-top:16px;line-height:1.55;font-size:14px;}
+    .delivery-info h2{font-size:18px;margin:0 0 8px;}
+    .delivery-info h3{font-size:15px;margin:16px 0 4px;}
+    .delivery-info p{margin:0 0 12px;}
+    .delivery-table-wrap{overflow-x:auto;}
+    .delivery-table{border-collapse:collapse;width:100%;font-size:13px;}
+    .delivery-table th,.delivery-table td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}
+    .delivery-table thead th{background:var(--blue);color:#fff;}
+    .delivery-table tbody th{font-weight:700;}
+    .delivery-table small{display:block;color:var(--muted);}
+    .delivery-table caption{text-align:left;font-weight:800;margin-bottom:8px;}
+    .delivery-info a{color:var(--blue);font-weight:800;}
 
     /* ===== EMBED CARTE ===== */
     #adn66MapEmbed{
@@ -274,7 +323,7 @@
 
 <header>
   <div class="topbar">
-    <a class="back-btn" href="./index.html">← Retour</a>
+    <a class="back-btn" href="./">← Retour</a>
     <div class="header-title">Zone de livraison</div>
     <div style="width:44px"></div>
   </div>
@@ -282,7 +331,7 @@
 
 <main>
   <div class="card">
-    <div class="intro">Consulte la zone, les délais et les tarifs</div>
+    <h1 class="intro">Livraison d’alcool de nuit : zones, tarifs et délais</h1>
     <div class="muted">Les informations affichées sont indicatives et peuvent varier selon le trafic et l’activité.</div>
 
     <div id="adn66MapEmbed">
@@ -304,6 +353,86 @@
       </div>
     </div>
   </div>
+  <section class="card delivery-info" aria-labelledby="delivery-title">
+    <h2 id="delivery-title">Communes desservies autour de Perpignan</h2>
+    <p>Apéro de Nuit 66 est un service de livraison de boissons à domicile, et non une épicerie de nuit ouverte au public. Les horaires habituels sont de 19 h à 6 h, tous les jours. Service réservé aux personnes majeures.</p>
+    <p>La carte et le tableau indiquent les localités desservies dans les Pyrénées-Orientales et les localités limitrophes. Les tarifs et les délais sont indicatifs ; certaines destinations sont desservies uniquement d’octobre à avril.</p>
+    <div class="delivery-table-wrap" role="region" aria-label="Tableau des zones de livraison" tabindex="0">
+      <table class="delivery-table" id="deliveryTable">
+        <caption>Localités, tarifs et délais indicatifs de livraison</caption>
+        <thead><tr><th scope="col">Localité</th><th scope="col">Code postal</th><th scope="col">Tarif</th><th scope="col">Délai</th><th scope="col">Période</th></tr></thead>
+        <tbody>
+          <tr data-seasonal="false"><th scope="row" class="town">Alénya</th><td class="cp">66200</td><td class="price">9 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Argelès-sur-Mer</th><td class="cp">66700</td><td class="price">16 €</td><td class="delay">30 à 35 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Bages</th><td class="cp">66670</td><td class="price">8 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Baho</th><td class="cp">66540</td><td class="price">8 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Baixas</th><td class="cp">66390</td><td class="price">9 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="true"><th scope="row" class="town">Banyuls-dels-Aspres</th><td class="cp">66300</td><td class="price">11 €</td><td class="delay">25 à 35 min</td><td>Octobre à avril</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Bompas</th><td class="cp">66430</td><td class="price">7 €</td><td class="delay">15 à 20 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="true"><th scope="row" class="town">Brouilla</th><td class="cp">66620</td><td class="price">11 €</td><td class="delay">25 à 35 min</td><td>Octobre à avril</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Cabestany</th><td class="cp">66330</td><td class="price">4 €</td><td class="delay">15 à 20 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Canet-en-Roussillon</th><td class="cp">66140</td><td class="price">6 €</td><td class="delay">15 à 20 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Canohès</th><td class="cp">66680</td><td class="price">8 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="true"><th scope="row" class="town">Cases-de-Pène</th><td class="cp">66600</td><td class="price">11 €</td><td class="delay">25 à 35 min</td><td>Octobre à avril</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Claira</th><td class="cp">66530</td><td class="price">8 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Collioure</th><td class="cp">66190</td><td class="price">20 €</td><td class="delay">25 à 35 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Corneilla-del-Vercol</th><td class="cp">66200</td><td class="price">11 €</td><td class="delay">25 à 30 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Corneilla-la-Rivière</th><td class="cp">66550</td><td class="price">9 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Elne</th><td class="cp">66200</td><td class="price">9 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Espira-de-l’Agly</th><td class="cp">66600</td><td class="price">9 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Fitou</th><td class="cp">11510</td><td class="price">11 €</td><td class="delay">25 à 30 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Ille-sur-Têt</th><td class="cp">66130</td><td class="price">13 €</td><td class="delay">30 à 40 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Latour-Bas-Elne</th><td class="cp">66200</td><td class="price">9 €</td><td class="delay">25 à 35 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Le Barcarès</th><td class="cp">66420</td><td class="price">8 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Le Soler</th><td class="cp">66270</td><td class="price">8 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Leucate</th><td class="cp">11370</td><td class="price">16 €</td><td class="delay">25 à 35 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Llupia</th><td class="cp">66300</td><td class="price">9 €</td><td class="delay">20 à 30 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Millas</th><td class="cp">66170</td><td class="price">9 €</td><td class="delay">25 à 30 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Montescot</th><td class="cp">66200</td><td class="price">9 €</td><td class="delay">20 à 30 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Néfiach</th><td class="cp">66170</td><td class="price">9 €</td><td class="delay">25 à 30 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Ortaffa</th><td class="cp">66560</td><td class="price">11 €</td><td class="delay">25 à 35 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="true"><th scope="row" class="town">Palau-del-Vidre</th><td class="cp">66690</td><td class="price">9 €</td><td class="delay">25 à 35 min</td><td>Octobre à avril</td></tr>
+          <tr data-seasonal="true"><th scope="row" class="town">Passa</th><td class="cp">66300</td><td class="price">11 €</td><td class="delay">25 à 35 min</td><td>Octobre à avril</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Perpignan</th><td class="cp">66000</td><td class="price">4 €</td><td class="delay">15 à 20 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Peyrestortes</th><td class="cp">66600</td><td class="price">9 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Pézilla-la-Rivière</th><td class="cp">66370</td><td class="price">9 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Pia</th><td class="cp">66380</td><td class="price">4 €</td><td class="delay">15 à 20 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Pollestres</th><td class="cp">66450</td><td class="price">8 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Ponteilla</th><td class="cp">66300</td><td class="price">9 €</td><td class="delay">20 à 30 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Rivesaltes</th><td class="cp">66600</td><td class="price">9 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="true"><th scope="row" class="town">Saint-André</th><td class="cp">66690</td><td class="price">11 €</td><td class="delay">25 à 35 min</td><td>Octobre à avril</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Saint-Cyprien</th><td class="cp">66750</td><td class="price">8 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Saint-Cyprien Plage</th><td class="cp">66750</td><td class="price">8 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Saint-Estève</th><td class="cp">66240</td><td class="price">8 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Saint-Féliu-d’Amont</th><td class="cp">66170</td><td class="price">9 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Saint-Féliu-d’Avall</th><td class="cp">66170</td><td class="price">9 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Saint-Hippolyte</th><td class="cp">66510</td><td class="price">6 €</td><td class="delay">15 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Saint-Jean-Lasseille</th><td class="cp">66300</td><td class="price">9 €</td><td class="delay">25 à 35 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Saint-Laurent-de-la-Salanque</th><td class="cp">66250</td><td class="price">7 €</td><td class="delay">15 à 20 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Saint-Nazaire</th><td class="cp">66570</td><td class="price">6 €</td><td class="delay">15 à 20 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Sainte-Marie-la-Mer</th><td class="cp">66470</td><td class="price">6 €</td><td class="delay">15 à 20 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Saleilles</th><td class="cp">66280</td><td class="price">7 €</td><td class="delay">15 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Salses-le-Château</th><td class="cp">66600</td><td class="price">11 €</td><td class="delay">25 à 35 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="true"><th scope="row" class="town">Sorède</th><td class="cp">66690</td><td class="price">13 €</td><td class="delay">30 à 40 min</td><td>Octobre à avril</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Théza</th><td class="cp">66200</td><td class="price">9 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Thuir</th><td class="cp">66300</td><td class="price">9 €</td><td class="delay">20 à 30 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Torreilles</th><td class="cp">66440</td><td class="price">6 €</td><td class="delay">15 à 20 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Toulouges</th><td class="cp">66350</td><td class="price">8 €</td><td class="delay">15 à 20 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Tresserre</th><td class="cp">66300</td><td class="price">9 €</td><td class="delay">25 à 35 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Trouillas</th><td class="cp">66300</td><td class="price">9 €</td><td class="delay">20 à 30 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Villelongue-de-la-Salanque</th><td class="cp">66410</td><td class="price">4 €</td><td class="delay">15 à 20 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Villemolaque</th><td class="cp">66300</td><td class="price">9 €</td><td class="delay">20 à 30 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Villeneuve-de-la-Raho</th><td class="cp">66180</td><td class="price">9 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+          <tr data-seasonal="false"><th scope="row" class="town">Villeneuve-la-Rivière</th><td class="cp">66610</td><td class="price">9 €</td><td class="delay">20 à 25 min</td><td>Toute l’année</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Comment vérifier si ma commune est desservie ?</h3>
+    <p>Recherchez son nom dans la carte ci-dessus ou consultez le tableau. La période de desserte est indiquée pour chaque localité.</p>
+    <h3>Les délais sont-ils garantis ?</h3>
+    <p>Non. Ils peuvent varier selon le trafic et l’activité.</p>
+    <p><a href="./">Retour à l’accueil Apéro de Nuit 66</a></p>
+  </section>
 </main>
 
 <script>
@@ -318,84 +447,13 @@
   const GEO_RATE_MS = 250; // accéléré (throttle léger pour rester poli)
 
   // ========= DATA =========
-  const COMMUNES = [
-    { name: "Alénya", cp: "66200", price: "9 €",  delay: "20 à 25 min" },
-    { name: "Argelès-sur-Mer", cp: "66700", price: "16 €", delay: "30 à 35 min" },
-
-    { name: "Bages", cp: "66670", price: "8 €",  delay: "20 à 25 min" },
-    { name: "Baho", cp: "66540", price: "8 €",  delay: "20 à 25 min" },
-    { name: "Baixas", cp: "66390", price: "9 €", delay: "20 à 25 min" },
-    { name: "Le Barcarès", cp: "66420", price: "8 €", delay: "20 à 25 min" },
-    { name: "Bompas", cp: "66430", price: "7 €",  delay: "15 à 20 min" },
-
-    { name: "Cabestany", cp: "66330", price: "4 €", delay: "15 à 20 min" },
-    { name: "Canet-en-Roussillon", cp: "66140", price: "6 €", delay: "15 à 20 min" },
-    { name: "Canohès", cp: "66680", price: "8 €", delay: "20 à 25 min" },
-    { name: "Claira", cp: "66530", price: "8 €", delay: "20 à 25 min" },
-    { name: "Collioure", cp: "66190", price: "20 €", delay: "25 à 35 min" },
-    { name: "Corneilla-del-Vercol", cp: "66200", price: "11 €", delay: "25 à 30 min" },
-    { name: "Corneilla-la-Rivière", cp: "66550", price: "9 €", delay: "20 à 25 min" },
-
-    { name: "Elne", cp: "66200", price: "9 €", delay: "20 à 25 min" },
-    { name: "Espira-de-l’Agly", cp: "66600", price: "9 €", delay: "20 à 25 min" },
-
-    { name: "Fitou", cp: "11510", price: "11 €", delay: "25 à 30 min" },
-
-    { name: "Ille-sur-Têt", cp: "66130", price: "13 €", delay: "30 à 40 min" },
-
-    { name: "Latour-Bas-Elne", cp: "66200", price: "9 €", delay: "25 à 35 min" },
-    { name: "Le Soler", cp: "66270", price: "8 €", delay: "20 à 25 min" },
-    { name: "Leucate", cp: "11370", price: "16 €", delay: "25 à 35 min" },
-    { name: "Llupia", cp: "66300", price: "9 €", delay: "20 à 30 min" },
-
-    { name: "Millas", cp: "66170", price: "9 €", delay: "25 à 30 min" },
-    { name: "Montescot", cp: "66200", price: "9 €", delay: "20 à 30 min" },
-    { name: "Ortaffa", cp: "66560", price: "11 €", delay: "25 à 35 min" },
-
-    { name: "Néfiach", cp: "66170", price: "9 €", delay: "25 à 30 min" },
-        { name: "Perpignan", cp: "66000", price: "4 €", delay: "15 à 20 min" },
-    { name: "Peyrestortes", cp: "66600", price: "9 €", delay: "20 à 25 min" },
-    { name: "Pia", cp: "66380", price: "4 €", delay: "15 à 20 min" },
-    { name: "Pollestres", cp: "66450", price: "8 €", delay: "20 à 25 min" },
-    { name: "Ponteilla", cp: "66300", price: "9 €", delay: "20 à 30 min" },
-    { name: "Pézilla-la-Rivière", cp: "66370", price: "9 €", delay: "20 à 25 min" },
-
-    { name: "Rivesaltes", cp: "66600", price: "9 €", delay: "20 à 25 min" },
-
-    { name: "Saleilles", cp: "66280", price: "7 €", delay: "15 à 25 min" },
-    { name: "Salses-le-Château", cp: "66600", price: "11 €", delay: "25 à 35 min" },
-    { name: "Saint-Jean-Lasseille", cp: "66300", price: "9 €", delay: "25 à 35 min" },
-    { name: "Saint-Cyprien", cp: "66750", price: "8 €", delay: "20 à 25 min" },
-    { name: "Saint-Cyprien Plage", cp: "66750", price: "8 €", delay: "20 à 25 min" },
-    { name: "Saint-Estève", cp: "66240", price: "8 €", delay: "20 à 25 min" },
-    { name: "Saint-Féliu-d’Amont", cp: "66170", price: "9 €", delay: "20 à 25 min" },
-    { name: "Saint-Féliu-d’Avall", cp: "66170", price: "9 €", delay: "20 à 25 min" },
-    { name: "Saint-Hippolyte", cp: "66510", price: "6 €", delay: "15 à 25 min" },
-    { name: "Saint-Laurent-de-la-Salanque", cp: "66250", price: "7 €", delay: "15 à 20 min" },
-    { name: "Saint-Nazaire", cp: "66570", price: "6 €", delay: "15 à 20 min" },
-    { name: "Sainte-Marie-la-Mer", cp: "66470", price: "6 €", delay: "15 à 20 min" },
-
-    { name: "Théza", cp: "66200", price: "9 €", delay: "20 à 25 min" },
-    { name: "Thuir", cp: "66300", price: "9 €", delay: "20 à 30 min" },
-    { name: "Torreilles", cp: "66440", price: "6 €", delay: "15 à 20 min" },
-    { name: "Toulouges", cp: "66350", price: "8 €", delay: "15 à 20 min" },
-    { name: "Tresserre", cp: "66300", price: "9 €", delay: "25 à 35 min" },
-    { name: "Trouillas", cp: "66300", price: "9 €", delay: "20 à 30 min" },
-
-    { name: "Villelongue-de-la-Salanque", cp: "66410", price: "4 €", delay: "15 à 20 min" },
-    { name: "Villeneuve-de-la-Raho", cp: "66180", price: "9 €", delay: "20 à 25 min" },
-    { name: "Villeneuve-la-Rivière", cp: "66610", price: "9 €", delay: "20 à 25 min" },
-    { name: "Villemolaque", cp: "66300", price: "9 €", delay: "20 à 30 min" },
-
-    // Communes saisonnières — visibles uniquement d’octobre à avril
-    { name: "Palau-del-Vidre", cp: "66690", price: "9 €", delay: "25 à 35 min", seasonal: true },
-    { name: "Saint-André", cp: "66690", price: "11 €", delay: "25 à 35 min", seasonal: true },
-    { name: "Sorède", cp: "66690", price: "13 €", delay: "30 à 40 min", seasonal: true },
-    { name: "Brouilla", cp: "66620", price: "11 €", delay: "25 à 35 min", seasonal: true },
-    { name: "Banyuls-dels-Aspres", cp: "66300", price: "11 €", delay: "25 à 35 min", seasonal: true },
-    { name: "Passa", cp: "66300", price: "11 €", delay: "25 à 35 min", seasonal: true },
-    { name: "Cases-de-Pène", cp: "66600", price: "11 €", delay: "25 à 35 min", seasonal: true }
-  ];
+  const COMMUNES = Array.from(document.querySelectorAll("#deliveryTable tbody tr"), row => ({
+    name: row.querySelector(".town").textContent.trim(),
+    cp: row.querySelector(".cp").textContent.trim(),
+    price: row.querySelector(".price").textContent.trim(),
+    delay: row.querySelector(".delay").textContent.trim(),
+    seasonal: row.dataset.seasonal === "true"
+  }));
 
   function isSeasonalPeriod(){
     const month = new Date().getMonth(); // 0=janvier, 9=octobre
@@ -456,6 +514,15 @@
     sorted = normalizeAndSort(COMMUNES);
     totalPoints = sorted.length;
 
+    buildSelect(sorted);
+    bindUI();
+    updateCountInfo();
+    if (!window.L || typeof window.L.map !== "function") {
+      document.getElementById("adn66LoadLabel").textContent = "Carte indisponible : consultez le tableau ci-dessous.";
+      document.getElementById("adn66Map").style.display = "none";
+      return;
+    }
+
     map = L.map("adn66Map", { scrollWheelZoom:true, attributionControl:false })
       .setView(CENTER, DEFAULT_ZOOM);
 
@@ -463,9 +530,6 @@
       maxZoom: 19,
       attribution: ""
     }).addTo(map);
-
-    buildSelect(sorted);
-    bindUI();
 
     // ✅ charge les coordonnées précalculées (instant)
     loadCoordsFile(sorted).finally(() => {
