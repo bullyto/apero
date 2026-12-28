@@ -15,5 +15,8 @@
     <loc>https://game.aperos.net/sitemap.xml</loc>
     <lastmod>2026-01-25</lastmod>
   </sitemap>
-
+  
+  <sitemap>
+    <loc>https://www.aperos.net/boutique/sitemap.xml</loc>
+  </sitemap>
 </sitemapindex>
