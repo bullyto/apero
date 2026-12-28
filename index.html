@@ -675,6 +675,8 @@
     }
     .adn-legal-footer a{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(0,0,0,.0);}
     .adn-legal-footer a:active{opacity:.8;}
+    .adn-shop-footer{margin-bottom:5px;line-height:1.4;}
+    .adn-shop-footer a{text-decoration:underline;}
     .adn-legal-footer .dot{margin:0 6px;opacity:.6;}
 
 /* 🎟️ Carte de fidélité — Modal marketing [v7] */
@@ -1146,20 +1148,22 @@
     // 📈 TRACKING (stats.aperos.net) — discret, sans redirection
     // =========================
     const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=fr.aperos.nuit66";
-    const ORDER_URL = "https://www.aperodenuit.com/commander";
+    const ORDER_URL = "https://www.aperos.net/boutique/";
 
-    function openOrder(){
+    function openOrder(url = ORDER_URL, trigger = null){
       const run = () => {
+        // Le statut peut changer pendant la demande de notification ou de majorité.
+        if(trigger?.dataset.statusBlocked === "1") return;
         try{
           if (typeof isStandalone === "function" && isStandalone()){
             // ✅ PWA / App: ouverture directe (sans onglet)
-            window.location.replace(ORDER_URL);
+            window.location.replace(url);
           } else {
-            // ✅ Site: onglet séparé
-            window.open(ORDER_URL, "_blank", "noopener");
+            // Même domaine : navigation fiable, même après la demande de notification.
+            window.location.assign(url);
           }
         } catch(e){
-          try{ window.location.href = ORDER_URL; } catch(_e){}
+          try{ window.location.href = url; } catch(_e){}
         }
       };
 
@@ -1306,7 +1310,7 @@
       MAJOR_MS: 20 * 24 * 60 * 60 * 1000, // 20 jours
       MINOR_MS: 48 * 60 * 60 * 1000,      // 48h
       // garder l'URL (ne sert plus ici), pour futur si besoin
-      commanderUrl: "https://aperodenuit.com/commander"
+      commanderUrl: "https://www.aperos.net/boutique/"
     };
 
     const ageQuestion = document.getElementById("ageQuestion");
@@ -1664,8 +1668,20 @@
       });
     }
 // ✅ ACTION PRINCIPALE: COMMANDE EN LIGNE
+    let menuPushRequest = null;
+    let menuPushPending = false;
+
+    function startMenuPush(){
+      if(menuPushPending) return;
+      menuPushPending = true;
+      menuPushRequest = window.adn66PushRequestOnMenuOpen().finally(()=>{
+        menuPushPending = false;
+      });
+    }
+
     async function requestPushBeforeOrder(){
       try{
+        if(menuPushPending && menuPushRequest) await menuPushRequest;
         if (
           typeof window.adn66PushRequestOnMenuOpen === "function" &&
           "Notification" in window &&
@@ -1689,7 +1705,7 @@
         orderBtn.textContent = "Préparation...";
         try{
           await requestPushBeforeOrder();
-          openOrder();
+          openOrder(ORDER_URL, orderBtn);
         }finally{
           orderBtn.dataset.busy = "0";
           orderBtn.disabled = false;
@@ -1720,12 +1736,19 @@
       </div>
     </div>
 
-    <div class="adn-menu-item" id="adnMenuOrder" style="--adn-icon:48px">
+    <a class="adn-menu-item" id="adnMenuOrder" href="https://www.aperos.net/boutique/" data-order style="--adn-icon:48px">
       <div class="adn-menu-left">
         <div class="adn-menu-title"><img src="assets/commande.png" class="adn-menu-icon caddie" alt=""><span>Commander en ligne</span></div>
         <div class="adn-menu-sub">Commande rapide et sécurisée</div>
       </div>
-    </div>
+    </a>
+
+    <a class="adn-menu-item" id="adnMenuShop" href="https://www.aperos.net/boutique/" data-order style="--adn-icon:48px">
+      <div class="adn-menu-left">
+        <div class="adn-menu-title"><img src="assets/commande.png" class="adn-menu-icon caddie" alt=""><span>Boutique en ligne</span></div>
+        <div class="adn-menu-sub">Voir le catalogue, les prix et les stocks</div>
+      </div>
+    </a>
 
     <div class="adn-menu-item" id="adnMenuTrack" style="--adn-icon:54px">
       <div class="adn-menu-left">
@@ -1764,6 +1787,13 @@
   </div>
 
   <footer class="adn-legal-footer" aria-label="Informations légales">
+    <nav class="adn-shop-footer" aria-label="Boutique en ligne">
+      <a href="https://www.aperos.net/boutique/" data-order data-shop-link>Boutique en ligne</a>
+      <span class="dot">•</span>
+      <a href="https://www.aperos.net/boutique/confiseries/" data-order data-shop-link>Confiseries</a>
+      <span class="dot">•</span>
+      <a href="https://www.aperos.net/boutique/snacks-sales/" data-order data-shop-link>Snacks</a>
+    </nav>
     <a href="./privacy.html">Confidentialité</a>
     <span class="dot">•</span>
     <a href="./cgv.html">CGV</a>
@@ -1910,7 +1940,7 @@
         const opening = !(sheet && sheet.classList.contains("open"));
         opening ? openMenu() : closeMenu();
         if(opening && typeof window.adn66PushRequestOnMenuOpen === "function"){
-          window.adn66PushRequestOnMenuOpen();
+          startMenuPush();
         }
       });
 
@@ -1945,22 +1975,26 @@
         });
       }
 
-      const order = document.getElementById("adnMenuOrder");
-      if(order){
-        order.addEventListener("click", ()=>{
+      // Liens HTML explorables, avec les mêmes garde-fous que Commander.
+      document.querySelectorAll("#adnMenuOrder,#adnMenuShop,[data-shop-link]").forEach((link)=>{
+        link.addEventListener("click", async (event)=>{
+          event.preventDefault();
+          if(link.dataset.busy === "1" || link.dataset.statusBlocked === "1") return;
+          link.dataset.busy = "1";
           closeMenu();
-          if (typeof openOrder === "function") {
-            openOrder();
-          } else {
-            const url = "https://www.aperodenuit.com/commander";
-            if(typeof requireMajorThen === "function"){
-              requireMajorThen(()=>{ window.location.replace(url); });
+          try{
+            if(link.closest("#adnMenuSheet") && menuPushRequest){
+              // Le clic d'ouverture du menu a déjà lancé (ou terminé) la demande.
+              await menuPushRequest;
             }else{
-              window.location.replace(url);
+              await requestPushBeforeOrder();
             }
+            openOrder(link.href, link);
+          }finally{
+            link.dataset.busy = "0";
           }
         });
-      }
+      });
 
       const game = document.getElementById("adnMenuGame");
       if(game){

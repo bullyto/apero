@@ -72,6 +72,18 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(req.url);
 
+  // La boutique Cloudflare est dynamique : pas de cache PWA ni de fallback
+  // index.html pour son catalogue, son panier, ses API ou son sitemap.
+  const isShop = (target) =>
+    (target.origin === self.location.origin ||
+     target.hostname === "www.aperos.net" ||
+     target.hostname === "aperos.net") &&
+    (target.pathname === "/boutique" || target.pathname.startsWith("/boutique/"));
+  if (isShop(url)) return;
+  if (req.referrer) {
+    try { if (isShop(new URL(req.referrer))) return; } catch (_) {}
+  }
+
   /* ================================
      ✅ AUTORISER CLOUDflare WORKERS
      ================================ */
