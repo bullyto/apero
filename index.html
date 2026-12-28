@@ -502,16 +502,16 @@
       position:fixed;
       top:56px;
       right:14px;
-      width:min(360px, calc(100vw - 28px));
-      max-height:min(78vh, 620px);
+      width:min(310px, calc(100vw - 24px));
+      max-height:min(78vh, 480px);
       overflow:auto;
       z-index:9999;
       background:#fff;
       color:#0b1c2d;
       border:1px solid rgba(11,28,45,.10);
-      border-radius:22px;
+      border-radius:16px;
       box-shadow:0 20px 60px rgba(11,28,45,.28);
-      padding:0 8px 8px;
+      padding:0 6px 6px;
       transform:translateY(-8px) scale(.98);
       opacity:0;
       pointer-events:none;
@@ -532,10 +532,10 @@
       display:flex;
       align-items:center;
       justify-content:space-between;
-      gap:12px;
-      margin:0 -8px 6px;
-      padding:12px 12px;
-      border-radius:22px 22px 16px 16px;
+      gap:8px;
+      margin:0 -6px 3px;
+      padding:7px 9px;
+      border-radius:16px 16px 12px 12px;
       background:#0b1c2d;
       color:#fff;
       box-shadow:0 8px 22px rgba(11,28,45,.18);
@@ -554,7 +554,7 @@
     .adn-menu-brand span{
       display:block;
       margin-top:2px;
-      font-size:11px;
+      font-size:10px;
       font-weight:800;
       color:rgba(255,255,255,.70);
       white-space:nowrap;
@@ -563,8 +563,8 @@
     }
     .adn-menu-close{
       flex:0 0 auto;
-      width:38px;
-      height:38px;
+      width:36px;
+      height:36px;
       border:1px solid rgba(255,255,255,.16);
       border-radius:14px;
       background:rgba(255,255,255,.08);
@@ -577,16 +577,17 @@
     .adn-menu-close:active{transform:translateY(1px)}
 
     .adn-menu-item{
-      --adn-icon:46px;
-      --adn-gap:12px;
+      --adn-icon:34px;
+      --adn-gap:9px;
       display:flex;
       align-items:center;
       justify-content:space-between;
       gap:10px;
       width:100%;
       min-width:0;
-      padding:10px 8px;
-      border-radius:16px;
+      padding:5px 7px;
+      min-height:44px;
+      border-radius:11px;
       color:#0b1c2d;
       font-weight:900;
       user-select:none;
@@ -595,8 +596,8 @@
     }
     .adn-menu-item + .adn-menu-item{
       border-top:1px solid rgba(11,28,45,.08);
-      margin-top:1px;
-      padding-top:11px;
+      margin-top:0;
+      padding-top:5px;
     }
     a.adn-menu-item{text-decoration:none;}
     .adn-menu-item:hover{background:rgba(93,183,238,.10)}
@@ -604,35 +605,38 @@
 
     .adn-menu-left{
       min-width:0;
-      max-width:100%;
-      display:flex;
-      flex-direction:column;
-      gap:1px;
+      width:100%;
+      display:grid;
+      grid-template-columns:var(--adn-icon) minmax(0,1fr);
+      grid-template-rows:auto auto;
+      align-items:center;
+      column-gap:var(--adn-gap);
+      row-gap:2px;
     }
     .adn-menu-title{
       min-width:0;
       display:flex;
       align-items:center;
-      gap:var(--adn-gap);
+      grid-column:2;
+      grid-row:1;
+      gap:4px;
       font-size:14px;
       line-height:1.12;
-      white-space:nowrap;
-      overflow:hidden;
-      text-overflow:ellipsis;
+      white-space:normal;
     }
     .adn-menu-title span{
       min-width:0;
       display:block;
-      white-space:nowrap;
-      overflow:hidden;
-      text-overflow:ellipsis;
+      white-space:normal;
+      overflow-wrap:anywhere;
     }
     .adn-menu-sub{
-      margin-left:calc(var(--adn-icon) + var(--adn-gap));
-      margin-top:-2px;
-      max-width:calc(100% - var(--adn-icon) - var(--adn-gap));
+      grid-column:2;
+      grid-row:2;
+      min-width:0;
+      margin:0;
       font-size:10px;
-      line-height:1.05;
+      line-height:1.15;
       font-weight:800;
       color:rgba(11,28,45,.58);
       white-space:nowrap;
@@ -643,23 +647,26 @@
     .adn-menu-icon{
       width:var(--adn-icon);
       height:var(--adn-icon);
+      grid-column:1;
+      grid-row:1 / 3;
+      align-self:center;
+      justify-self:center;
       object-fit:contain;
-      flex:0 0 var(--adn-icon);
       background:transparent;
       box-shadow:none;
       filter:none;
     }
-    .adn-menu-icon.cadeaux{width:calc(var(--adn-icon) + 6px);height:calc(var(--adn-icon) + 6px);}
-    .adn-menu-icon.caddie{width:calc(var(--adn-icon) + 2px);height:calc(var(--adn-icon) + 2px);}
+    .adn-menu-icon.cadeaux{width:var(--adn-icon);height:var(--adn-icon);}
+    .adn-menu-icon.caddie{width:var(--adn-icon);height:var(--adn-icon);}
 
     /* Badges supprimés du menu client validé */
     .adn-tag{display:none!important;}
 
     @media (max-width:380px){
-      .adn-menu-sheet{width:calc(100vw - 20px);right:10px;}
+      .adn-menu-sheet{width:min(310px, calc(100vw - 20px));right:10px;}
       .adn-menu-title{font-size:13px;}
       .adn-menu-sub{font-size:9.5px;}
-      .adn-menu-item{--adn-icon:42px;--adn-gap:10px;padding-left:7px;padding-right:7px;}
+      .adn-menu-item{--adn-icon:32px;--adn-gap:8px;padding-left:6px;padding-right:6px;}
     }
 
     .adn-legal-footer{
@@ -1729,58 +1736,58 @@
       <button class="adn-menu-close" id="adnMenuClose" type="button" aria-label="Fermer le menu">×</button>
     </div>
 
-    <div class="adn-menu-item" id="adnMenuCall" data-call style="--adn-icon:54px">
+    <div class="adn-menu-item" id="adnMenuCall" data-call>
       <div class="adn-menu-left">
-        <div class="adn-menu-title"><img src="assets/appel.png" class="adn-menu-icon" alt=""><span>Commander par téléphone</span></div>
+        <img src="assets/appel.png" class="adn-menu-icon" alt="">
+        <div class="adn-menu-title"><span>Commander par téléphone</span></div>
         <div class="adn-menu-sub">Appel immédiat au livreur</div>
       </div>
     </div>
 
-    <a class="adn-menu-item" id="adnMenuOrder" href="https://www.aperos.net/boutique/" data-order style="--adn-icon:48px">
+    <a class="adn-menu-item" id="adnMenuShop" href="https://www.aperos.net/boutique/" data-order>
       <div class="adn-menu-left">
-        <div class="adn-menu-title"><img src="assets/commande.png" class="adn-menu-icon caddie" alt=""><span>Commander en ligne</span></div>
-        <div class="adn-menu-sub">Commande rapide et sécurisée</div>
-      </div>
-    </a>
-
-    <a class="adn-menu-item" id="adnMenuShop" href="https://www.aperos.net/boutique/" data-order style="--adn-icon:48px">
-      <div class="adn-menu-left">
-        <div class="adn-menu-title"><img src="assets/commande.png" class="adn-menu-icon caddie" alt=""><span>Boutique en ligne</span></div>
+        <img src="assets/commande.png" class="adn-menu-icon caddie" alt="">
+        <div class="adn-menu-title"><span>Boutique en ligne</span></div>
         <div class="adn-menu-sub">Voir le catalogue, les prix et les stocks</div>
       </div>
     </a>
 
-    <div class="adn-menu-item" id="adnMenuTrack" style="--adn-icon:54px">
+    <div class="adn-menu-item" id="adnMenuTrack">
       <div class="adn-menu-left">
-        <div class="adn-menu-title"><img src="assets/suivi.png" class="adn-menu-icon" alt=""><span>Suivi de livraison</span></div>
+        <img src="assets/suivi.png" class="adn-menu-icon" alt="">
+        <div class="adn-menu-title"><span>Suivi de livraison</span></div>
         <div class="adn-menu-sub">Suivez votre livraison en direct</div>
       </div>
     </div>
 
-    <a class="adn-menu-item" id="adnMenuZone" href="./zone_livraison.html" style="--adn-icon:54px">
+    <a class="adn-menu-item" id="adnMenuZone" href="./zone_livraison.html">
       <div class="adn-menu-left">
-        <div class="adn-menu-title"><img src="assets/zone.png" class="adn-menu-icon" alt=""><span>Zones desservies</span></div>
+        <img src="assets/zone.png" class="adn-menu-icon" alt="">
+        <div class="adn-menu-title"><span>Zones desservies</span></div>
         <div class="adn-menu-sub">Zones, tarifs &amp; délais</div>
       </div>
     </a>
 
-    <div class="adn-menu-item" id="adnMenuLoyalty" style="--adn-icon:58px">
+    <div class="adn-menu-item" id="adnMenuLoyalty">
       <div class="adn-menu-left">
-        <div class="adn-menu-title"><img src="assets/cadeaux.png" class="adn-menu-icon cadeaux" alt=""><span>Carte de fidélité</span></div>
+        <img src="assets/cadeaux.png" class="adn-menu-icon cadeaux" alt="">
+        <div class="adn-menu-title"><span>Carte de fidélité</span></div>
         <div class="adn-menu-sub">Avantages &amp; récompenses</div>
       </div>
     </div>
 
-    <div class="adn-menu-item" id="adnMenuGame" style="--adn-icon:50px">
+    <div class="adn-menu-item" id="adnMenuGame">
       <div class="adn-menu-left">
-        <div class="adn-menu-title"><img src="assets/game.png" class="adn-menu-icon cadeaux" alt=""><span>Jeux &amp; surprises</span></div>
+        <img src="assets/game.png" class="adn-menu-icon cadeaux" alt="">
+        <div class="adn-menu-title"><span>Jeux &amp; surprises</span></div>
         <div class="adn-menu-sub">Des défis &amp; des surprises</div>
       </div>
     </div>
 
-    <div class="adn-menu-item" id="adnMenuAlcohol" style="--adn-icon:54px">
+    <div class="adn-menu-item" id="adnMenuAlcohol">
       <div class="adn-menu-left">
-        <div class="adn-menu-title"><img src="assets/calculateur.png" class="adn-menu-icon" alt=""><span>Prévention alcoolémie</span></div>
+        <img src="assets/calculateur.png" class="adn-menu-icon" alt="">
+        <div class="adn-menu-title"><span>Prévention alcoolémie</span></div>
         <div class="adn-menu-sub">Prévention &amp; sécurité</div>
       </div>
     </div>
@@ -1976,7 +1983,7 @@
       }
 
       // Liens HTML explorables, avec les mêmes garde-fous que Commander.
-      document.querySelectorAll("#adnMenuOrder,#adnMenuShop,[data-shop-link]").forEach((link)=>{
+      document.querySelectorAll("#adnMenuShop,[data-shop-link]").forEach((link)=>{
         link.addEventListener("click", async (event)=>{
           event.preventDefault();
           if(link.dataset.busy === "1" || link.dataset.statusBlocked === "1") return;
@@ -2530,7 +2537,7 @@
   function getOrderTargets(){
     const selectors = [
       "#orderBtn",
-      "#adnMenuOrder",
+      "#adnMenuShop",
       "#adnMenuCall",
       "#installBtn",
       "[data-order]",
@@ -2559,7 +2566,7 @@
   }
 
   document.addEventListener("click", function(e){
-    const target = e.target && e.target.closest ? e.target.closest("#orderBtn,#adnMenuOrder,#adnMenuCall,#installBtn,[data-order],[data-call],a[href^='tel:']") : null;
+    const target = e.target && e.target.closest ? e.target.closest("#orderBtn,#adnMenuShop,#adnMenuCall,#installBtn,[data-order],[data-call],a[href^='tel:']") : null;
     if(!target) return;
     if(target.dataset.statusBlocked === "1"){
       e.preventDefault();
@@ -2695,7 +2702,7 @@
   }
 
   #adnMenuGame.hibair-new-active .adn-menu-title{
-    gap:8px;
+    gap:4px;
   }
 
   #adnMenuGame.hibair-new-active .adn-menu-icon{
