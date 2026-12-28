@@ -596,10 +596,12 @@
     }
     .adn-menu-item + .adn-menu-item{
       border-top:1px solid rgba(11,28,45,.08);
-      margin-top:0;
+      margin-top:4px;
       padding-top:5px;
     }
     a.adn-menu-item{text-decoration:none;}
+    button.adn-menu-item{border:0;background:transparent;font-family:inherit;text-align:left;}
+    button.adn-menu-item:focus-visible{outline:2px solid var(--sky);outline-offset:-2px;}
     .adn-menu-item:hover{background:rgba(93,183,238,.10)}
     .adn-menu-item:active{background:rgba(93,183,238,.16)}
 
@@ -732,87 +734,14 @@
 .lpStamp.s6{left:25.7%; top:66.4%;}.lpStamp.s7{left:42.5%; top:66.4%;}.lpStamp.s8{left:59.3%; top:66.4%;}
 
 
-  /* 🍺 Indicateur d’alcoolémie — Pop-up iframe (menu) */
-  .alcoModal .sheet{
-    width: min(96vw, 720px);
-    height: min(92vh, 920px);
-    padding: 0;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-      position: relative;
+  /* Fenêtre réservée aux fonctionnalités de l’application */
+  .adn-app-required .sheet{
+    width:min(340px,100%);text-align:center;padding:24px 18px 18px;
   }
-  .alcoHead{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    padding: 12px 12px 10px;
-    border-bottom: 1px solid rgba(255,255,255,.10);
-    background: rgba(11,20,32,.92);
-    backdrop-filter: blur(8px);
-  }
-  .alcoHead .left{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    min-width:0;
-  }
-  .alcoHead .ic{
-    width:36px;height:36px;border-radius:12px;
-    display:grid;place-items:center;
-    background: rgba(84,180,255,.12);
-    border: 1px solid rgba(84,180,255,.25);
-    box-shadow: 0 8px 24px rgba(0,0,0,.35);
-    flex: 0 0 auto;
-    font-size:18px;
-  }
-  .alcoHead .txt{min-width:0}
-  .alcoHead h3{
-    margin:0;
-    font-size: 15px;
-    letter-spacing:.2px;
-    white-space: nowrap;
-    overflow:hidden;
-    text-overflow: ellipsis;
-  }
-  .alcoHead p{
-    margin:2px 0 0;
-    font-size: 12px;
-    color: rgba(255,255,255,.72);
-    white-space: nowrap;
-    overflow:hidden;
-    text-overflow: ellipsis;
-  }
-  .alcoClose{
-    width:42px;height:42px;border-radius:16px;
-    display:grid;place-items:center;
-    border: 1px solid rgba(255,255,255,.12);
-    background: rgba(255,255,255,.06);
-    color:#fff;
-    cursor:pointer;
-    flex: 0 0 auto;
-  }
-
-  /* ✅ Bouton fermer flottant (sans barre en haut) */
-  .alcoCloseFloat{
-    position:absolute;
-    top: calc(10px + env(safe-area-inset-top));
-    right: calc(10px + env(safe-area-inset-right));
-    z-index: 6;
-    background: rgba(11,20,32,75);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-
-  .alcoClose:active{ transform: translateY(1px); }
-  .alcoFrame{
-    width:100%;
-    height:100%;
-    border:0;
-    background: transparent;
-  }
-
+  .adn-app-required .sheet h3{font-size:18px;margin:0 0 10px;}
+  .adn-app-required .sheet p{margin:0 0 16px;}
+  .adn-app-required .okBtn{display:block;text-decoration:none;text-align:center;}
+  .adn-app-required .copyBtn{margin-top:8px;width:100%;font-family:inherit;}
 
 </style>
 
@@ -1752,13 +1681,13 @@
       </div>
     </a>
 
-    <div class="adn-menu-item" id="adnMenuTrack">
-      <div class="adn-menu-left">
+    <button class="adn-menu-item" id="adnMenuTrack" type="button">
+      <span class="adn-menu-left">
         <img src="assets/suivi.png" class="adn-menu-icon" alt="">
-        <div class="adn-menu-title"><span>Suivi de livraison</span></div>
-        <div class="adn-menu-sub">Suivez votre livraison en direct</div>
-      </div>
-    </div>
+        <span class="adn-menu-title"><span>Suivi de livraison</span></span>
+        <span class="adn-menu-sub">Suivez votre livraison en direct</span>
+      </span>
+    </button>
 
     <a class="adn-menu-item" id="adnMenuZone" href="./zone_livraison.html">
       <div class="adn-menu-left">
@@ -1776,30 +1705,23 @@
       </div>
     </div>
 
-    <div class="adn-menu-item" id="adnMenuGame">
-      <div class="adn-menu-left">
+    <button class="adn-menu-item" id="adnMenuGame" type="button">
+      <span class="adn-menu-left">
         <img src="assets/game.png" class="adn-menu-icon cadeaux" alt="">
-        <div class="adn-menu-title"><span>Jeux &amp; surprises</span></div>
-        <div class="adn-menu-sub">Des défis &amp; des surprises</div>
-      </div>
-    </div>
+        <span class="adn-menu-title"><span>Jeux &amp; surprises</span></span>
+        <span class="adn-menu-sub">Des défis &amp; des surprises</span>
+      </span>
+    </button>
 
-    <div class="adn-menu-item" id="adnMenuAlcohol">
-      <div class="adn-menu-left">
-        <img src="assets/calculateur.png" class="adn-menu-icon" alt="">
-        <div class="adn-menu-title"><span>Prévention alcoolémie</span></div>
-        <div class="adn-menu-sub">Prévention &amp; sécurité</div>
-      </div>
-    </div>
   </div>
 
   <footer class="adn-legal-footer" aria-label="Informations légales">
-    <nav class="adn-shop-footer" aria-label="Boutique en ligne">
+    <nav class="adn-shop-footer" aria-label="Liens utiles">
       <a href="https://www.aperos.net/boutique/" data-order data-shop-link>Boutique en ligne</a>
       <span class="dot">•</span>
-      <a href="https://www.aperos.net/boutique/confiseries/" data-order data-shop-link>Confiseries</a>
+      <a href="./zone_livraison.html">Zones de livraison</a>
       <span class="dot">•</span>
-      <a href="https://www.aperos.net/boutique/snacks-sales/" data-order data-shop-link>Snacks</a>
+      <a href="./actualites.html">Actualités</a>
     </nav>
     <a href="./privacy.html">Confidentialité</a>
     <span class="dot">•</span>
@@ -1923,6 +1845,15 @@
   })();
 </script>
 
+<div class="modal adn-app-required" id="adnAppRequiredModal" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="adnAppRequiredTitle">
+    <h3 id="adnAppRequiredTitle">Disponible uniquement sur l’application</h3>
+    <p>Installez et ouvrez l’application Apéro de Nuit 66 pour accéder à cette fonctionnalité.</p>
+    <a class="okBtn" id="adnAppRequiredInstall" href="https://play.google.com/store/apps/details?id=fr.aperos.nuit66">Télécharger sur Google Play</a>
+    <button class="copyBtn" id="adnAppRequiredClose" type="button">Fermer</button>
+  </div>
+</div>
+
 <script id="adn66-menu-js">
     (function(){
       const btn = document.getElementById("adnMenuBtn");
@@ -2003,35 +1934,64 @@
         });
       });
 
-      const game = document.getElementById("adnMenuGame");
-      if(game){
-        game.addEventListener("click", ()=>{
-          closeMenu();
-          if(typeof requireMajorThen === "function"){
-            requireMajorThen(()=>{ window.location.href = "./game/"; });
-          }else{
-            window.location.href = "./game/";
-          }
-        });
-      }
+      const appModal = document.getElementById("adnAppRequiredModal");
+      const appInstall = document.getElementById("adnAppRequiredInstall");
+      const appClose = document.getElementById("adnAppRequiredClose");
 
-      const track = document.getElementById("adnMenuTrack");
-      if(track){
-        track.addEventListener("click", ()=>{
-          closeMenu();
-          if(typeof requireMajorThen === "function"){
-            requireMajorThen(()=>{ window.location.href = "./suivi/client.html"; });
-          }else{
-            window.location.href = "./suivi/client.html";
-          }
-        });
+      // Seul le contexte d’exécution de l’application déverrouille le menu.
+      // Une installation antérieure ou un paramètre d’URL ne suffit pas.
+      function inInstalledApp(){
+        return navigator.standalone === true ||
+          (typeof window.matchMedia === "function" &&
+            (window.matchMedia("(display-mode: standalone)").matches ||
+             window.matchMedia("(display-mode: minimal-ui)").matches)) ||
+          /^android-app:\/\/fr\.aperos\.nuit66(?:\/|$)/i.test(document.referrer || "");
       }
+      function isAppleMobile(){
+        return /iPad|iPhone|iPod/i.test(navigator.userAgent || "") ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      }
+      function showAppRequired(){
+        const apple = isAppleMobile();
+        appInstall.href = apple ? "./installer-iphone.html" : PLAY_STORE_URL;
+        appInstall.textContent = apple ? "Installer sur iPhone / iPad" : "Télécharger sur Google Play";
+        appModal.classList.add("open");
+        appModal.setAttribute("aria-hidden", "false");
+        appInstall.focus();
+      }
+      function hideAppRequired(){
+        appModal.classList.remove("open");
+        appModal.setAttribute("aria-hidden", "true");
+        if(btn) btn.focus();
+      }
+      appClose.addEventListener("click", hideAppRequired);
+      appModal.addEventListener("click", (event)=>{
+        if(event.target === appModal) hideAppRequired();
+      });
+      document.addEventListener("keydown", (event)=>{
+        if(!appModal.classList.contains("open")) return;
+        if(event.key === "Escape"){ event.preventDefault(); hideAppRequired(); }
+        if(event.key === "Tab"){
+          event.preventDefault();
+          (document.activeElement === appInstall ? appClose : appInstall).focus();
+        }
+      });
+      function openAppFeature(url){
+        closeMenu();
+        const action = ()=>{
+          if(inInstalledApp()) window.location.href = url;
+          else showAppRequired();
+        };
+        if(typeof requireMajorThen === "function") requireMajorThen(action);
+        else action();
+      }
+      const game = document.getElementById("adnMenuGame");
+      if(game) game.addEventListener("click", ()=>openAppFeature("./game/"));
+      const track = document.getElementById("adnMenuTrack");
+      if(track) track.addEventListener("click", ()=>openAppFeature("./suivi/client.html"));
 
       const loyalty = document.getElementById("adnMenuLoyalty");
       if(loyalty) loyalty.addEventListener("click", closeMenu);
-
-      const alcohol = document.getElementById("adnMenuAlcohol");
-      if(alcohol) alcohol.addEventListener("click", closeMenu);
     })();
   </script>
 <footer class="legal-footer">
@@ -2043,13 +2003,6 @@
   </footer>
 
   
-  <!-- 🍺 Indicateur d’alcoolémie — Pop-up iframe (menu) -->
-  <div class="modal alcoModal" id="alcoholModal" aria-hidden="true">
-    <div class="sheet" role="dialog" aria-modal="true" aria-label="Indicateur d’alcoolémie">
-      <button class="alcoClose alcoCloseFloat" id="closeAlcoholModal" aria-label="Fermer">✕</button>
-      <iframe class="alcoFrame" id="alcoholFrame" src="./calculateur.html" title="Indicateur d’alcoolémie"></iframe>
-    </div>
-  </div>
 
 <!-- 🎟️ Carte de fidélité — Pop-up marketing (site uniquement) [v7] -->
   <div class="modal" id="loyaltyModal" aria-hidden="true">
@@ -2170,44 +2123,7 @@
 </script>
 
 
-<script>
-/* 🍺 Menu → Indicateur d’alcoolémie (iframe popup) */
-(function(){
-  const modal = document.getElementById("alcoholModal");
-  const frame = document.getElementById("alcoholFrame");
-  const closeBtn = document.getElementById("closeAlcoholModal");
 
-  function openAlcohol(){
-    if(!modal) return;
-    // recharge douce : évite un état interne “cassé” si l’utilisateur relance plusieurs fois
-    try { if(frame) frame.src = frame.getAttribute("src") || "./calculateur.html"; } catch(e){}
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden","false");
-  }
-  function closeAlcohol(){
-    if(!modal) return;
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden","true");
-  }
-
-  document.addEventListener("click", function(e){
-    const item = e.target && e.target.closest ? e.target.closest("#adnMenuAlcohol") : null;
-    if(!item) return;
-    e.preventDefault();
-    openAlcohol();
-  }, true);
-
-  if(closeBtn) closeBtn.addEventListener("click", closeAlcohol);
-  if(modal){
-    modal.addEventListener("click", function(e){
-      if(e.target === modal) closeAlcohol();
-    });
-  }
-  document.addEventListener("keydown", function(e){
-    if(e.key === "Escape" && modal && modal.classList.contains("open")) closeAlcohol();
-  });
-})();
-</script>
 
 
 <!-- ===== GLOBAL STATUS POPUP ADN66 (commun aux sites) ===== -->
